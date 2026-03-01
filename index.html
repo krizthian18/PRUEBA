@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sumaq Vida — Joyería Elegante</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root[data-theme="dark"] {
+  --bg: #0a0906;
+  --bg2: #111009;
+  --bg3: #1a1814;
+  --surface: #1e1c17;
+  --surface2: #262420;
+  --border: rgba(212,175,100,0.15);
+  --border2: rgba(212,175,100,0.3);
+  --gold: #d4af64;
+  --gold2: #e8c97a;
+  --gold-dim: rgba(212,175,100,0.12);
+  --text: #f0e8d8;
+  --text2: #b8a98a;
+  --text3: #7a6e5a;
+  --white: #f7f2ea;
+  --shadow: rgba(0,0,0,0.6);
+}
+:root[data-theme="light"] {
+  --bg: #faf8f4;
+  --bg2: #f5f1ea;
+  --bg3: #ede8de;
+  --surface: #ffffff;
+  --surface2: #f0ebe0;
+  --border: rgba(139,99,30,0.15);
+  --border2: rgba(139,99,30,0.35);
+  --gold: #8b631e;
+  --gold2: #a07825;
+  --gold-dim: rgba(139,99,30,0.08);
+  --text: #1a1510;
+  --text2: #6b5a3e;
+  --text3: #9e8a6a;
+  --white: #ffffff;
+  --shadow: rgba(0,0,0,0.12);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth;font-size:16px}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Jost',sans-serif;
+  font-weight:300;
+  line-height:1.7;
+  overflow-x:hidden;
+  transition:background .4s,color .4s;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* ===== CURSOR ===== */
+* { cursor: none !important; }
+#cursor{
+  position:fixed;width:10px;height:10px;
+  background:var(--gold);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform .15s,width .2s,height .2s,opacity .2s;
+  mix-blend-mode:difference;
+}
+#cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1px solid var(--gold);border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:transform .35s cubic-bezier(.23,1,.32,1),
+             width .3s,height .3s,opacity .3s,border-color .3s;
+  opacity:.6;
+}
+.cursor-hover #cursor{width:6px;height:6px;}
+.cursor-hover #cursor-ring{width:56px;height:56px;opacity:.3;}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:0 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  height:72px;
+  background:linear-gradient(to bottom,var(--bg) 70%,transparent);
+  transition:background .3s;
+}
+nav.scrolled{
+  background:var(--bg2);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(12px);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;font-weight:500;letter-spacing:.08em;
+  color:var(--gold);text-decoration:none;
+}
+.nav-logo span{font-style:italic;font-weight:300}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{
+  color:var(--text2);text-decoration:none;
+  font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;
+  transition:color .3s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-actions{display:flex;align-items:center;gap:1.2rem}
+.btn-icon{
+  background:none;border:none;color:var(--text2);
+  font-size:1.1rem;padding:.4rem;
+  transition:color .3s;
+  position:relative;
+}
+.btn-icon:hover{color:var(--gold)}
+.cart-count{
+  position:absolute;top:0;right:0;
+  width:16px;height:16px;
+  background:var(--gold);color:var(--bg);
+  font-size:.6rem;font-weight:600;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Jost',sans-serif;
+}
+.theme-toggle{
+  background:none;border:1px solid var(--border2);
+  color:var(--text2);padding:.35rem .7rem;
+  border-radius:20px;font-size:.7rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  transition:all .3s;font-family:'Jost',sans-serif;
+}
+.theme-toggle:hover{border-color:var(--gold);color:var(--gold)}
+
+/* hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none}
+.hamburger span{width:22px;height:1px;background:var(--text2);transition:all .3s}
+
+/* Mobile Nav */
+.mobile-nav{
+  display:none;position:fixed;inset:0;background:var(--bg);
+  z-index:99;flex-direction:column;align-items:center;justify-content:center;
+  gap:2.5rem;
+}
+.mobile-nav.open{display:flex}
+.mobile-nav a{
+  font-family:'Cormorant Garamond',serif;font-size:2.5rem;
+  color:var(--text);text-decoration:none;letter-spacing:.05em;
+  transition:color .3s;
+}
+.mobile-nav a:hover{color:var(--gold)}
+
+/* ===== HERO ===== */
+.hero{
+  height:100vh;min-height:640px;
+  display:flex;align-items:flex-end;
+  position:relative;overflow:hidden;
+  padding:0 8% 8%;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 70% 40%, rgba(212,175,100,.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(212,175,100,.05) 0%, transparent 50%);
+}
+.hero-orb{
+  position:absolute;
+  border-radius:50%;filter:blur(80px);pointer-events:none;
+}
+.hero-orb-1{
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(212,175,100,.12) 0%,transparent 70%);
+  top:-100px;right:10%;
+  animation:float1 8s ease-in-out infinite;
+}
+.hero-orb-2{
+  width:300px;height:300px;
+  background:radial-gradient(circle,rgba(212,175,100,.07) 0%,transparent 70%);
+  bottom:10%;left:5%;
+  animation:float2 10s ease-in-out infinite;
+}
+@keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(-20px,30px)}}
+@keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(15px,-20px)}}
+
+.hero-image-side{
+  position:absolute;right:0;top:0;bottom:0;width:52%;
+  overflow:hidden;
+}
+.hero-image-side img{
+  width:100%;height:100%;object-fit:cover;
+  opacity:.55;
+  filter:sepia(20%) contrast(1.1);
+}
+.hero-image-side::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,var(--bg) 0%,transparent 40%);
+}
+
+.hero-content{
+  position:relative;z-index:2;
+  max-width:560px;
+}
+.hero-eyebrow{
+  font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:.8rem;
+}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--gold)}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3rem,6vw,5.5rem);
+  font-weight:300;line-height:1.05;
+  margin-bottom:1.5rem;
+  letter-spacing:-.01em;
+}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-subtitle{
+  color:var(--text2);font-size:.95rem;
+  max-width:380px;line-height:1.8;
+  margin-bottom:2.5rem;
+}
+.hero-actions{display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
+.btn-primary{
+  background:var(--gold);color:var(--bg);
+  padding:.9rem 2.4rem;border:none;
+  font-family:'Jost',sans-serif;font-size:.78rem;
+  letter-spacing:.15em;text-transform:uppercase;
+  text-decoration:none;display:inline-flex;align-items:center;gap:.6rem;
+  transition:all .3s;font-weight:400;
+}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-primary svg{transition:transform .3s}
+.btn-primary:hover svg{transform:translateX(4px)}
+.btn-ghost{
+  color:var(--text2);text-decoration:none;
+  font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
+  border-bottom:1px solid transparent;
+  transition:all .3s;padding-bottom:2px;
+}
+.btn-ghost:hover{color:var(--gold);border-color:var(--gold)}
+.hero-scroll{
+  position:absolute;bottom:2.5rem;right:8%;
+  writing-mode:vertical-rl;
+  font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--text3);
+  display:flex;align-items:center;gap:.8rem;
+  animation:scrollBounce 2s ease-in-out infinite;
+}
+.hero-scroll::after{content:'';width:1px;height:60px;background:var(--text3)}
+@keyframes scrollBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* ===== TICKER ===== */
+.ticker{
+  background:var(--gold);
+  padding:.65rem 0;overflow:hidden;
+}
+.ticker-track{
+  display:flex;gap:0;white-space:nowrap;
+  animation:tickerMove 25s linear infinite;
+}
+.ticker-item{
+  flex-shrink:0;padding:0 2.5rem;
+  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--bg);font-weight:500;
+  display:flex;align-items:center;gap:1rem;
+}
+.ticker-item::after{content:'✦';font-size:.5rem}
+@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ===== SECTIONS BASE ===== */
+section{padding:6rem 8%}
+.section-label{
+  font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1rem;
+  display:flex;align-items:center;gap:.8rem;
+}
+.section-label::before{content:'';width:24px;height:1px;background:var(--gold)}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4vw,3.2rem);font-weight:300;
+  line-height:1.15;margin-bottom:1rem;
+}
+.section-title em{font-style:italic;color:var(--gold)}
+.section-sub{color:var(--text2);max-width:500px;font-size:.9rem;line-height:1.8}
+
+/* ===== CATEGORIES ===== */
+.categories{background:var(--bg2)}
+.categories-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:3.5rem;flex-wrap:wrap;gap:1.5rem;
+}
+.categories-grid{
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr 1fr;
+  gap:1.2rem;
+  height:480px;
+}
+.cat-card{
+  position:relative;overflow:hidden;
+  background:var(--surface);
+  text-decoration:none;
+  transition:transform .4s cubic-bezier(.23,1,.32,1);
+}
+.cat-card:hover{transform:scale(.98)}
+.cat-card img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s cubic-bezier(.23,1,.32,1),filter .4s;
+  filter:grayscale(30%);
+}
+.cat-card:hover img{transform:scale(1.06);filter:grayscale(0)}
+.cat-card::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.65) 0%,transparent 50%);
+  transition:opacity .3s;
+}
+.cat-card:hover::after{opacity:.8}
+.cat-info{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:1.5rem;z-index:2;
+}
+.cat-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-weight:400;
+  color:#fff;display:block;margin-bottom:.2rem;
+}
+.cat-count{font-size:.72rem;color:rgba(255,255,255,.6);letter-spacing:.15em;text-transform:uppercase}
+.cat-arrow{
+  position:absolute;top:1.2rem;right:1.2rem;z-index:2;
+  width:36px;height:36px;border:1px solid rgba(255,255,255,.3);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.7);font-size:.85rem;
+  opacity:0;transform:translateY(-4px);
+  transition:all .3s;
+}
+.cat-card:hover .cat-arrow{opacity:1;transform:translateY(0)}
+
+/* ===== FEATURED ===== */
+.featured-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:3.5rem;flex-wrap:wrap;gap:1.5rem;
+}
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1.5rem;
+}
+.product-card{
+  position:relative;
+  transition:transform .35s cubic-bezier(.23,1,.32,1);
+}
+.product-card:hover{transform:translateY(-6px)}
+.product-img{
+  position:relative;overflow:hidden;
+  background:var(--surface);
+  aspect-ratio:3/4;
+  margin-bottom:1rem;
+}
+.product-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s cubic-bezier(.23,1,.32,1);
+}
+.product-card:hover .product-img img{transform:scale(1.05)}
+.product-badge{
+  position:absolute;top:.8rem;left:.8rem;
+  background:var(--gold);color:var(--bg);
+  font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:.25rem .6rem;font-weight:500;z-index:2;
+}
+.product-wishlist{
+  position:absolute;top:.8rem;right:.8rem;z-index:2;
+  background:var(--surface);border:none;
+  width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text3);font-size:.9rem;
+  opacity:0;transform:translateY(-4px);
+  transition:all .3s;
+}
+.product-card:hover .product-wishlist{opacity:1;transform:translateY(0)}
+.product-wishlist:hover{color:var(--gold);background:var(--bg)}
+.product-overlay{
+  position:absolute;bottom:0;left:0;right:0;
+  background:var(--bg);
+  padding:.8rem;
+  transform:translateY(100%);
+  transition:transform .35s cubic-bezier(.23,1,.32,1);
+  display:flex;gap:.5rem;
+}
+.product-card:hover .product-overlay{transform:translateY(0)}
+.btn-add{
+  flex:1;background:var(--gold);color:var(--bg);
+  border:none;padding:.6rem;
+  font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  font-family:'Jost',sans-serif;
+  transition:background .3s;
+}
+.btn-add:hover{background:var(--gold2)}
+.btn-quick{
+  background:var(--surface2);border:none;
+  padding:.6rem .8rem;
+  color:var(--text2);font-size:.75rem;
+  font-family:'Jost',sans-serif;
+  transition:all .3s;
+}
+.btn-quick:hover{color:var(--gold)}
+.product-info{padding:0 .2rem}
+.product-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;font-weight:400;
+  margin-bottom:.3rem;
+}
+.product-name a{color:var(--text);text-decoration:none;transition:color .3s}
+.product-name a:hover{color:var(--gold)}
+.product-material{font-size:.75rem;color:var(--text3);margin-bottom:.5rem;letter-spacing:.05em}
+.product-price{
+  display:flex;align-items:center;gap:.8rem;
+}
+.price-current{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;font-weight:500;color:var(--gold);
+}
+.price-old{
+  font-size:.82rem;color:var(--text3);
+  text-decoration:line-through;
+}
+.stars{color:var(--gold);font-size:.75rem;margin-bottom:.25rem}
+
+/* ===== BRAND STORY ===== */
+.brand-story{
+  background:var(--bg3);
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;padding:0;
+  min-height:600px;
+}
+.story-image{
+  position:relative;overflow:hidden;
+}
+.story-image img{
+  width:100%;height:100%;object-fit:cover;
+  filter:sepia(15%) contrast(1.05);
+}
+.story-image::before{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(135deg,var(--gold-dim),transparent);
+}
+.story-content{
+  padding:7rem 6% 7rem 7%;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.story-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.6rem,3vw,2.4rem);
+  font-weight:300;font-style:italic;
+  line-height:1.4;margin:1.5rem 0;
+  color:var(--text);
+}
+.story-quote::before{
+  content:'"';display:block;
+  font-size:5rem;color:var(--gold);line-height:.5;
+  margin-bottom:1rem;opacity:.6;
+}
+.story-text{color:var(--text2);font-size:.9rem;line-height:1.85;margin-bottom:2rem}
+.story-signature{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-style:italic;color:var(--gold);
+}
+.story-signature span{display:block;font-size:.7rem;font-style:normal;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-top:.2rem}
+
+/* ===== CATALOG PAGE ===== */
+.catalog{background:var(--bg)}
+.catalog-layout{
+  display:grid;grid-template-columns:240px 1fr;gap:3rem;
+  margin-top:2.5rem;
+}
+.filters-panel{
+  position:sticky;top:90px;
+  align-self:start;
+}
+.filter-group{
+  margin-bottom:2rem;
+  border-bottom:1px solid var(--border);
+  padding-bottom:1.5rem;
+}
+.filter-group:last-child{border:none}
+.filter-title{
+  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1rem;
+}
+.filter-options{display:flex;flex-direction:column;gap:.5rem}
+.filter-check{
+  display:flex;align-items:center;gap:.6rem;
+  font-size:.85rem;color:var(--text2);
+  transition:color .3s;
+}
+.filter-check:hover{color:var(--text)}
+.filter-check input{accent-color:var(--gold)}
+.price-range{width:100%;accent-color:var(--gold)}
+.price-labels{display:flex;justify-content:space-between;font-size:.78rem;color:var(--text3);margin-top:.5rem}
+
+.catalog-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+}
+.catalog-toolbar{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:2rem;flex-wrap:wrap;gap:1rem;
+}
+.results-count{font-size:.82rem;color:var(--text3);letter-spacing:.05em}
+.sort-select{
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text2);padding:.4rem .8rem;
+  font-family:'Jost',sans-serif;font-size:.8rem;
+  transition:border-color .3s;
+}
+.sort-select:focus{outline:none;border-color:var(--gold)}
+
+/* ===== PRODUCT PAGE ===== */
+.product-page{background:var(--bg);padding:5rem 8% 6rem}
+.product-layout{
+  display:grid;grid-template-columns:1.1fr 1fr;
+  gap:5rem;
+  margin-top:1.5rem;
+}
+.product-gallery{
+  display:grid;grid-template-columns:80px 1fr;
+  gap:1rem;
+}
+.gallery-thumbs{
+  display:flex;flex-direction:column;gap:.6rem;
+}
+.thumb{
+  aspect-ratio:1;overflow:hidden;
+  cursor:pointer;border:1px solid transparent;
+  transition:border-color .3s;
+}
+.thumb.active{border-color:var(--gold)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.gallery-main{
+  position:relative;overflow:hidden;
+  aspect-ratio:3/4;background:var(--surface);
+}
+.gallery-main img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .4s;
+}
+.gallery-main:hover img{transform:scale(1.03)}
+.zoom-hint{
+  position:absolute;bottom:1rem;right:1rem;
+  background:rgba(0,0,0,.5);color:#fff;
+  font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.3rem .6rem;
+}
+
+.product-detail{
+  display:flex;flex-direction:column;
+  padding-top:.5rem;
+}
+.product-breadcrumb{
+  font-size:.72rem;color:var(--text3);letter-spacing:.08em;
+  margin-bottom:1.2rem;
+}
+.product-breadcrumb a{color:var(--text3);text-decoration:none;transition:color .2s}
+.product-breadcrumb a:hover{color:var(--gold)}
+.product-detail-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.5rem;font-weight:400;line-height:1.1;
+  margin-bottom:.5rem;
+}
+.product-detail-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:500;color:var(--gold);
+  margin:1rem 0;
+}
+.product-detail-stars{
+  display:flex;align-items:center;gap:.6rem;
+  margin-bottom:1.5rem;
+}
+.product-detail-stars .stars{font-size:.9rem}
+.product-detail-stars span{font-size:.8rem;color:var(--text3)}
+.product-description{
+  color:var(--text2);font-size:.9rem;line-height:1.85;
+  margin-bottom:2rem;border-top:1px solid var(--border);
+  padding-top:1.5rem;
+}
+.product-specs{
+  display:grid;grid-template-columns:1fr 1fr;gap:1rem;
+  margin-bottom:2rem;
+}
+.spec{border:1px solid var(--border);padding:.8rem 1rem}
+.spec-label{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.2rem}
+.spec-value{font-size:.88rem;color:var(--text2)}
+.size-selector{margin-bottom:2rem}
+.size-label{
+  font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:.8rem;
+  display:flex;justify-content:space-between;
+}
+.size-label a{color:var(--gold);text-decoration:none;font-size:.68rem}
+.sizes{display:flex;gap:.5rem;flex-wrap:wrap}
+.size-btn{
+  width:42px;height:42px;
+  border:1px solid var(--border);background:none;
+  color:var(--text2);font-size:.82rem;font-family:'Jost',sans-serif;
+  transition:all .25s;
+}
+.size-btn:hover,.size-btn.active{
+  border-color:var(--gold);color:var(--gold);background:var(--gold-dim);
+}
+.product-actions{display:flex;gap:.8rem;margin-bottom:2rem}
+.btn-cart{
+  flex:1;background:var(--gold);color:var(--bg);
+  border:none;padding:1rem;
+  font-family:'Jost',sans-serif;font-size:.8rem;
+  letter-spacing:.18em;text-transform:uppercase;
+  display:flex;align-items:center;justify-content:center;gap:.6rem;
+  transition:all .3s;
+}
+.btn-cart:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-wish-large{
+  background:none;border:1px solid var(--border2);
+  color:var(--text2);padding:1rem 1.2rem;
+  font-size:1rem;transition:all .3s;
+}
+.btn-wish-large:hover{border-color:var(--gold);color:var(--gold)}
+.product-policies{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;
+  border-top:1px solid var(--border);padding-top:1.5rem;
+}
+.policy{text-align:center;padding:.6rem .4rem}
+.policy-icon{font-size:1.2rem;color:var(--gold);margin-bottom:.3rem}
+.policy-text{font-size:.72rem;color:var(--text3);line-height:1.4}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials{background:var(--bg2)}
+.testimonials-header{text-align:center;margin-bottom:3.5rem}
+.testimonials-header .section-label{justify-content:center}
+.testimonials-header .section-label::before{display:none}
+.testimonials-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;
+}
+.testimonial-card{
+  background:var(--surface);
+  padding:2rem;border:1px solid var(--border);
+  transition:border-color .3s,transform .3s;
+}
+.testimonial-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.t-stars{color:var(--gold);font-size:.82rem;margin-bottom:1rem}
+.t-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.08rem;font-style:italic;
+  line-height:1.6;color:var(--text2);
+  margin-bottom:1.5rem;
+}
+.t-author{display:flex;align-items:center;gap.8rem}
+.t-avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--gold-dim);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;color:var(--gold);
+  margin-right:.8rem;
+}
+.t-name{font-size:.85rem;color:var(--text);margin-bottom:.1rem}
+.t-product{font-size:.72rem;color:var(--text3)}
+
+/* ===== BENEFITS ===== */
+.benefits{background:var(--bg)}
+.benefits-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  border:1px solid var(--border);
+  margin-top:3rem;
+}
+.benefit{
+  padding:2.5rem;border-right:1px solid var(--border);
+  text-align:center;
+  transition:background .3s;
+}
+.benefit:last-child{border-right:none}
+.benefit:hover{background:var(--gold-dim)}
+.benefit-icon{
+  width:52px;height:52px;border:1px solid var(--border);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;margin:0 auto 1.2rem;
+  color:var(--gold);transition:border-color .3s;
+}
+.benefit:hover .benefit-icon{border-color:var(--gold)}
+.benefit-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;margin-bottom:.5rem;
+}
+.benefit-text{font-size:.82rem;color:var(--text3);line-height:1.6}
+
+/* ===== CART DRAWER ===== */
+.cart-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);
+  z-index:200;opacity:0;pointer-events:none;
+  transition:opacity .35s;
+}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-drawer{
+  position:fixed;right:0;top:0;bottom:0;
+  width:min(420px,100%);background:var(--bg2);
+  z-index:201;
+  transform:translateX(100%);
+  transition:transform .4s cubic-bezier(.23,1,.32,1);
+  display:flex;flex-direction:column;
+}
+.cart-drawer.open{transform:translateX(0)}
+.cart-header{
+  padding:1.5rem 1.8rem;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.cart-title{
+  font-family:'Cormorant Garamond',serif;font-size:1.4rem;
+}
+.cart-close{
+  background:none;border:none;color:var(--text2);font-size:1.3rem;
+  padding:.3rem;transition:color .3s;
+}
+.cart-close:hover{color:var(--gold)}
+.cart-body{flex:1;overflow-y:auto;padding:1.5rem 1.8rem}
+.cart-item{
+  display:flex;gap:1rem;margin-bottom:1.5rem;
+  padding-bottom:1.5rem;border-bottom:1px solid var(--border);
+}
+.cart-item-img{
+  width:72px;height:90px;object-fit:cover;
+  background:var(--surface);flex-shrink:0;
+}
+.cart-item-info{flex:1}
+.cart-item-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;margin-bottom:.2rem;
+}
+.cart-item-variant{font-size:.75rem;color:var(--text3);margin-bottom:.5rem}
+.cart-item-price{color:var(--gold);font-size:.9rem;font-family:'Cormorant Garamond',serif}
+.cart-qty{display:flex;align-items:center;gap:.5rem;margin-top:.5rem}
+.qty-btn{
+  background:var(--surface2);border:none;color:var(--text2);
+  width:26px;height:26px;font-size:.9rem;
+  transition:all .2s;
+}
+.qty-btn:hover{background:var(--gold);color:var(--bg)}
+.qty-num{font-size:.85rem;min-width:20px;text-align:center}
+.cart-footer{
+  padding:1.5rem 1.8rem;border-top:1px solid var(--border);
+}
+.cart-total-row{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:1rem;
+}
+.cart-total-label{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
+.cart-total-price{
+  font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);
+}
+.btn-checkout{
+  width:100%;background:var(--gold);color:var(--bg);
+  border:none;padding:1.1rem;
+  font-family:'Jost',sans-serif;font-size:.8rem;
+  letter-spacing:.18em;text-transform:uppercase;
+  transition:background .3s;
+}
+.btn-checkout:hover{background:var(--gold2)}
+.cart-shipping{font-size:.72rem;color:var(--text3);text-align:center;margin-top:.7rem}
+.cart-empty{
+  text-align:center;padding:3rem 0;color:var(--text3);
+}
+.cart-empty-icon{font-size:2.5rem;margin-bottom:1rem;opacity:.4}
+.cart-empty-text{font-size:.9rem;margin-bottom:1.5rem}
+
+/* ===== FOOTER ===== */
+footer{
+  background:var(--bg3);
+  border-top:1px solid var(--border);
+  padding:4rem 8% 2rem;
+}
+.footer-grid{
+  display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;
+  gap:3rem;margin-bottom:3rem;
+}
+.footer-brand .nav-logo{display:block;margin-bottom:1rem;font-size:1.8rem}
+.footer-tagline{font-size:.85rem;color:var(--text3);line-height:1.7;max-width:240px;margin-bottom:1.5rem}
+.social-links{display:flex;gap:.8rem}
+.social-link{
+  width:34px;height:34px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text3);font-size:.85rem;text-decoration:none;
+  transition:all .3s;
+}
+.social-link:hover{border-color:var(--gold);color:var(--gold)}
+.footer-col-title{
+  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.2rem;
+}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.footer-links a{
+  color:var(--text3);text-decoration:none;
+  font-size:.85rem;transition:color .3s;
+}
+.footer-links a:hover{color:var(--text)}
+.footer-bottom{
+  border-top:1px solid var(--border);
+  padding-top:1.5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:.8rem;
+}
+.footer-copy{font-size:.75rem;color:var(--text3)}
+.whatsapp-float{
+  position:fixed;bottom:2rem;right:2rem;z-index:50;
+  width:52px;height:52px;border-radius:50%;
+  background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;text-decoration:none;color:#fff;
+  box-shadow:0 4px 20px rgba(37,211,102,.4);
+  transition:transform .3s,box-shadow .3s;
+}
+.whatsapp-float:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,.5)}
+
+/* ===== PAGE TOGGLES ===== */
+.page{display:none}
+.page.active{display:block}
+#page-home{display:block}
+
+/* ===== ABOUT / POLÍTICAS ===== */
+.text-page{padding:7rem 8% 5rem;max-width:800px;margin:0 auto}
+.text-page h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.8rem;font-weight:300;
+  margin-bottom:2rem;color:var(--gold);
+}
+.text-page h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;margin:2.5rem 0 .8rem;
+}
+.text-page p,.text-page li{color:var(--text2);font-size:.9rem;line-height:1.9;margin-bottom:1rem}
+.text-page ul{padding-left:1.5rem}
+
+/* ===== FAQ ===== */
+.faq-list{margin-top:2rem;max-width:700px;margin-left:auto;margin-right:auto}
+.faq-item{border-bottom:1px solid var(--border);overflow:hidden}
+.faq-q{
+  width:100%;background:none;border:none;
+  padding:1.4rem 0;text-align:left;
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:'Jost',sans-serif;font-size:.95rem;color:var(--text);
+  transition:color .3s;
+}
+.faq-q:hover{color:var(--gold)}
+.faq-icon{
+  width:22px;height:22px;border:1px solid var(--border);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;color:var(--gold);flex-shrink:0;
+  transition:transform .3s,background .3s;
+}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:var(--gold);color:var(--bg)}
+.faq-a{
+  max-height:0;overflow:hidden;
+  transition:max-height .4s cubic-bezier(.23,1,.32,1),padding .3s;
+  padding:0;
+  font-size:.87rem;color:var(--text2);line-height:1.8;
+}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:1.2rem}
+
+/* ===== CHECKOUT PAGE ===== */
+.checkout-page{padding:5rem 8%;max-width:960px;margin:0 auto}
+.checkout-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem}
+.checkout-form-section{background:var(--surface);padding:2rem;border:1px solid var(--border)}
+.checkout-section-title{
+  font-family:'Cormorant Garamond',serif;font-size:1.4rem;
+  margin-bottom:1.5rem;padding-bottom:.8rem;border-bottom:1px solid var(--border);
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group{margin-bottom:1.2rem}
+.form-label{
+  display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:.4rem;
+}
+.form-input{
+  width:100%;background:var(--bg);border:1px solid var(--border);
+  color:var(--text);padding:.8rem 1rem;
+  font-family:'Jost',sans-serif;font-size:.88rem;
+  transition:border-color .3s;
+}
+.form-input:focus{outline:none;border-color:var(--gold)}
+.payment-methods{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.pay-method{
+  flex:1;min-width:100px;border:1px solid var(--border);
+  padding:.8rem;text-align:center;
+  font-size:.8rem;color:var(--text2);
+  transition:all .3s;
+}
+.pay-method.active{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+.checkout-summary{align-self:start;position:sticky;top:90px}
+.summary-card{background:var(--surface);border:1px solid var(--border);padding:1.8rem}
+.summary-item{display:flex;gap:1rem;margin-bottom:1.2rem}
+.summary-item-img{width:56px;height:70px;object-fit:cover;background:var(--surface2);flex-shrink:0}
+.summary-item-info{flex:1}
+.summary-item-name{font-size:.88rem;margin-bottom:.2rem}
+.summary-item-variant{font-size:.75rem;color:var(--text3)}
+.summary-item-price{color:var(--gold);font-size:.88rem;font-family:'Cormorant Garamond',serif}
+.summary-divider{height:1px;background:var(--border);margin:1.2rem 0}
+.summary-row{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:.6rem;color:var(--text2)}
+.summary-total{
+  display:flex;justify-content:space-between;
+  font-family:'Cormorant Garamond',serif;font-size:1.3rem;
+  color:var(--text);margin-top:1rem;
+}
+
+/* ===== ANIMATIONS ===== */
+.fade-up{
+  opacity:0;transform:translateY(30px);
+  transition:opacity .7s cubic-bezier(.23,1,.32,1),transform .7s cubic-bezier(.23,1,.32,1);
+}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-up:nth-child(2){transition-delay:.1s}
+.fade-up:nth-child(3){transition-delay:.2s}
+.fade-up:nth-child(4){transition-delay:.3s}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1100px){
+  .categories-grid{grid-template-columns:1fr 1fr;height:auto}
+  .cat-card{height:250px}
+  .products-grid{grid-template-columns:repeat(3,1fr)}
+  .catalog-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+}
+@media(max-width:800px){
+  .nav-links,.theme-toggle{display:none}
+  .hamburger{display:flex}
+  .hero{padding:0 6% 6%}
+  .hero-image-side{width:100%;opacity:.15}
+  .hero-image-side::after{background:linear-gradient(to top,var(--bg) 50%,transparent)}
+  section{padding:4rem 6%}
+  .brand-story{grid-template-columns:1fr}
+  .story-image{height:300px}
+  .products-grid{grid-template-columns:repeat(2,1fr)}
+  .catalog-layout{grid-template-columns:1fr}
+  .filters-panel{position:static}
+  .catalog-grid{grid-template-columns:repeat(2,1fr)}
+  .product-layout{grid-template-columns:1fr;gap:2rem}
+  .product-gallery{grid-template-columns:1fr}
+  .gallery-thumbs{flex-direction:row}
+  .thumb{width:60px;height:60px}
+  .gallery-main{aspect-ratio:1}
+  .testimonials-grid{grid-template-columns:1fr}
+  .benefits-grid{grid-template-columns:1fr}
+  .benefit{border-right:none;border-bottom:1px solid var(--border)}
+  .footer-grid{grid-template-columns:1fr}
+  .checkout-grid{grid-template-columns:1fr}
+  .hero-scroll{display:none}
+  #cursor,#cursor-ring{display:none}
+  *{cursor:auto !important}
+}
+@media(max-width:480px){
+  .categories-grid{grid-template-columns:1fr}
+  .products-grid{grid-template-columns:1fr 1fr}
+  .catalog-grid{grid-template-columns:1fr 1fr}
+  .hero-title{font-size:2.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/51999999999" class="whatsapp-float" title="WhatsApp" target="_blank">💬</a>
+
+<!-- ===== NAV ===== -->
+<nav id="navbar">
+  <a href="#" class="nav-logo" onclick="showPage('home')">Sumaq <span>Vida</span></a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')">Inicio</a></li>
+    <li><a href="#" onclick="showPage('catalog')">Catálogo</a></li>
+    <li><a href="#" onclick="showPage('about')">Nosotros</a></li>
+    <li><a href="#" onclick="showPage('faq')">FAQ</a></li>
+    <li><a href="#" onclick="showPage('contact')">Contacto</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="theme-toggle" onclick="toggleTheme()">☀ / ☾</button>
+    <button class="btn-icon" title="Búsqueda">🔍</button>
+    <button class="btn-icon" title="Favoritos">♡</button>
+    <button class="btn-icon" title="Carrito" onclick="toggleCart()">
+      🛍
+      <span class="cart-count" id="cart-count">2</span>
+    </button>
+  </div>
+  <button class="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#" onclick="showPage('home');toggleMobileNav()">Inicio</a>
+  <a href="#" onclick="showPage('catalog');toggleMobileNav()">Catálogo</a>
+  <a href="#" onclick="showPage('about');toggleMobileNav()">Nosotros</a>
+  <a href="#" onclick="showPage('faq');toggleMobileNav()">FAQ</a>
+  <a href="#" onclick="showPage('contact');toggleMobileNav()">Contacto</a>
+</div>
+
+<!-- ===== CART DRAWER ===== -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <div class="cart-title">Tu Selección</div>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-body">
+    <div class="cart-item fade-up">
+      <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=150&q=80" class="cart-item-img" alt="Anillo">
+      <div class="cart-item-info">
+        <div class="cart-item-name">Anillo Aurora</div>
+        <div class="cart-item-variant">Oro 18K · Talla 6</div>
+        <div class="cart-item-price">S/ 380</div>
+        <div class="cart-qty">
+          <button class="qty-btn">−</button>
+          <span class="qty-num">1</span>
+          <button class="qty-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="cart-item fade-up">
+      <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=150&q=80" class="cart-item-img" alt="Collar">
+      <div class="cart-item-info">
+        <div class="cart-item-name">Collar Celeste</div>
+        <div class="cart-item-variant">Plata 925 · 45cm</div>
+        <div class="cart-item-price">S/ 195</div>
+        <div class="cart-qty">
+          <button class="qty-btn">−</button>
+          <span class="qty-num">1</span>
+          <button class="qty-btn">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-price">S/ 575</span>
+    </div>
+    <button class="btn-checkout" onclick="showPage('checkout');toggleCart()">Proceder al Pago</button>
+    <div class="cart-shipping">🚚 Envío gratis en compras mayores a S/ 200</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: HOME -->
+<!-- ============================================================ -->
+<div id="page-home" class="page active">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-image-side">
+    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1200&q=90" alt="Joyería elegante">
+  </div>
+  <div class="hero-content fade-up">
+    <div class="hero-eyebrow">Nueva Colección 2025</div>
+    <h1 class="hero-title">Joyas que <em>cuentan</em><br>tu historia</h1>
+    <p class="hero-subtitle">Cada pieza nace del detalle artesanal y el amor por lo bello. Diseñadas para mujeres que llevan su esencia en cada gesto.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary" onclick="showPage('catalog')">
+        Ver Colección
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#" class="btn-ghost" onclick="showPage('about')">Nuestra Historia</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Desplazar</div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Envíos a todo el Perú</span>
+    <span class="ticker-item">Plata 925 · Oro 18K</span>
+    <span class="ticker-item">Cambios gratis en 30 días</span>
+    <span class="ticker-item">Pagos seguros</span>
+    <span class="ticker-item">Garantía de autenticidad</span>
+    <span class="ticker-item">Envíos a todo el Perú</span>
+    <span class="ticker-item">Plata 925 · Oro 18K</span>
+    <span class="ticker-item">Cambios gratis en 30 días</span>
+    <span class="ticker-item">Pagos seguros</span>
+    <span class="ticker-item">Garantía de autenticidad</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <div class="categories-header">
+    <div>
+      <div class="section-label">Explorar</div>
+      <h2 class="section-title">Nuestra <em>Colección</em></h2>
+    </div>
+    <a href="#" class="btn-ghost" onclick="showPage('catalog')">Ver todo el catálogo →</a>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card fade-up" onclick="showPage('catalog')">
+      <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&q=85" alt="Anillos">
+      <span class="cat-arrow">→</span>
+      <div class="cat-info">
+        <span class="cat-name">Anillos</span>
+        <span class="cat-count">28 piezas</span>
+      </div>
+    </div>
+    <div class="cat-card fade-up" onclick="showPage('catalog')">
+      <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&q=85" alt="Collares">
+      <span class="cat-arrow">→</span>
+      <div class="cat-info">
+        <span class="cat-name">Collares</span>
+        <span class="cat-count">34 piezas</span>
+      </div>
+    </div>
+    <div class="cat-card fade-up" onclick="showPage('catalog')">
+      <img src="https://images.unsplash.com/photo-1573408301185-9519f94816b5?w=600&q=85" alt="Pulseras">
+      <span class="cat-arrow">→</span>
+      <div class="cat-info">
+        <span class="cat-name">Pulseras</span>
+        <span class="cat-count">19 piezas</span>
+      </div>
+    </div>
+    <div class="cat-card fade-up" onclick="showPage('catalog')">
+      <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&q=85" alt="Aretes">
+      <span class="cat-arrow">→</span>
+      <div class="cat-info">
+        <span class="cat-name">Aretes</span>
+        <span class="cat-count">41 piezas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section style="background:var(--bg)">
+  <div class="featured-header">
+    <div>
+      <div class="section-label">Más Vendidos</div>
+      <h2 class="section-title">Piezas <em>Destacadas</em></h2>
+    </div>
+    <a href="#" class="btn-ghost" onclick="showPage('catalog')">Ver todo →</a>
+  </div>
+  <div class="products-grid">
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <span class="product-badge">Favorito</span>
+        <button class="product-wishlist">♡</button>
+        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=500&q=85" alt="Anillo Aurora">
+        <div class="product-overlay">
+          <button class="btn-add" onclick="addToCart()">+ Carrito</button>
+          <button class="btn-quick" onclick="showPage('product')">Ver</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="stars">★★★★★</div>
+        <div class="product-name"><a href="#" onclick="showPage('product')">Anillo Aurora</a></div>
+        <div class="product-material">Oro 18K · Circonita</div>
+        <div class="product-price">
+          <span class="price-current">S/ 380</span>
+          <span class="price-old">S/ 450</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <button class="product-wishlist">♡</button>
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500&q=85" alt="Collar Celeste">
+        <div class="product-overlay">
+          <button class="btn-add" onclick="addToCart()">+ Carrito</button>
+          <button class="btn-quick" onclick="showPage('product')">Ver</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="stars">★★★★★</div>
+        <div class="product-name"><a href="#" onclick="showPage('product')">Collar Celeste</a></div>
+        <div class="product-material">Plata 925 · Baño de Oro</div>
+        <div class="product-price">
+          <span class="price-current">S/ 195</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <span class="product-badge">Nuevo</span>
+        <button class="product-wishlist">♡</button>
+        <img src="https://images.unsplash.com/photo-1573408301185-9519f94816b5?w=500&q=85" alt="Pulsera Lumina">
+        <div class="product-overlay">
+          <button class="btn-add" onclick="addToCart()">+ Carrito</button>
+          <button class="btn-quick" onclick="showPage('product')">Ver</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="stars">★★★★☆</div>
+        <div class="product-name"><a href="#" onclick="showPage('product')">Pulsera Lumina</a></div>
+        <div class="product-material">Oro 14K · Perla</div>
+        <div class="product-price">
+          <span class="price-current">S/ 260</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <button class="product-wishlist">♡</button>
+        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=500&q=85" alt="Aretes Soleil">
+        <div class="product-overlay">
+          <button class="btn-add" onclick="addToCart()">+ Carrito</button>
+          <button class="btn-quick" onclick="showPage('product')">Ver</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="stars">★★★★★</div>
+        <div class="product-name"><a href="#" onclick="showPage('product')">Aretes Soleil</a></div>
+        <div class="product-material">Acero quirúrgico · Dorado</div>
+        <div class="product-price">
+          <span class="price-current">S/ 120</span>
+          <span class="price-old">S/ 145</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND STORY -->
+<div class="brand-story">
+  <div class="story-image">
+    <img src="https://images.unsplash.com/photo-1618160702438-9b02ab6515c9?w=800&q=90" alt="Artesana trabajando">
+  </div>
+  <div class="story-content">
+    <div class="section-label">Nuestra Esencia</div>
+    <blockquote class="story-quote">
+      Cada joya es una promesa de belleza que trasciende el tiempo.
+    </blockquote>
+    <p class="story-text">
+      Sumaq Vida nació de un sueño simple: que cada mujer pueda llevar consigo una pieza que la represente, que hable de su carácter y guarde sus momentos más especiales.
+    </p>
+    <p class="story-text">
+      Nuestras piezas son creadas a mano con materiales certificados, uniendo la tradición artesanal peruana con diseños contemporáneos que duran toda la vida.
+    </p>
+    <div class="story-signature">
+      Valeria Quispe
+      <span>Fundadora · Sumaq Vida</span>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-header">
+    <div class="section-label">Testimonios</div>
+    <h2 class="section-title">Lo que dicen <em>nuestras clientas</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card fade-up">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"El anillo llegó en una caja preciosa, mejor de lo que esperaba. La calidad es increíble para el precio. Ya pedí mi segundo anillo."</p>
+      <div class="t-author">
+        <div class="t-avatar">C</div>
+        <div>
+          <div class="t-name">Camila R.</div>
+          <div class="t-product">Anillo Aurora · Lima</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-up">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"Compré el collar para mi mamá en su cumpleaños y lloró de la emoción. El grabado quedó perfecto. Servicio al cliente 10/10."</p>
+      <div class="t-author">
+        <div class="t-avatar">S</div>
+        <div>
+          <div class="t-name">Sofía M.</div>
+          <div class="t-product">Collar Personalizado · Arequipa</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-up">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"La pulsera es hermosa y el envío fue súper rápido. Me la pongo todos los días, ya se ha convertido en mi favorita."</p>
+      <div class="t-author">
+        <div class="t-avatar">A</div>
+        <div>
+          <div class="t-name">Andrea V.</div>
+          <div class="t-product">Pulsera Lumina · Trujillo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+  <div style="text-align:center;margin-bottom:.5rem">
+    <div class="section-label" style="justify-content:center"><span style="width:24px;height:1px;background:var(--gold);display:inline-block;margin-right:.8rem"></span>Por qué elegirnos</div>
+    <h2 class="section-title">Comprar con <em>tranquilidad</em></h2>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit fade-up">
+      <div class="benefit-icon">📦</div>
+      <div class="benefit-title">Envíos Seguros</div>
+      <p class="benefit-text">Todas las piezas viajan empacadas con protección premium. Seguimiento en tiempo real hasta tu puerta.</p>
+    </div>
+    <div class="benefit fade-up">
+      <div class="benefit-icon">🔒</div>
+      <div class="benefit-title">Pagos Protegidos</div>
+      <p class="benefit-text">Plataforma de pago con encriptación SSL. Aceptamos tarjetas, Yape, Plin y transferencias.</p>
+    </div>
+    <div class="benefit fade-up">
+      <div class="benefit-icon">⭐</div>
+      <div class="benefit-title">Garantía Real</div>
+      <p class="benefit-text">30 días para cambios sin preguntas. Garantía de autenticidad en todos los materiales certificados.</p>
+    </div>
+  </div>
+</section>
+
+</div><!-- /page-home -->
+
+
+<!-- ============================================================ -->
+<!-- PAGE: CATALOG -->
+<!-- ============================================================ -->
+<div id="page-catalog" class="page">
+<section class="catalog" style="padding-top:7rem">
+  <div class="section-label">Catálogo</div>
+  <h1 class="section-title">Todas las <em>Piezas</em></h1>
+
+  <div class="catalog-layout">
+    <!-- Filters -->
+    <aside class="filters-panel">
+      <div class="filter-group">
+        <div class="filter-title">Tipo de Joya</div>
+        <div class="filter-options">
+          <label class="filter-check"><input type="checkbox" checked> Anillos (28)</label>
+          <label class="filter-check"><input type="checkbox" checked> Collares (34)</label>
+          <label class="filter-check"><input type="checkbox"> Pulseras (19)</label>
+          <label class="filter-check"><input type="checkbox"> Aretes (41)</label>
+        </div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-title">Material</div>
+        <div class="filter-options">
+          <label class="filter-check"><input type="checkbox" checked> Oro 18K</label>
+          <label class="filter-check"><input type="checkbox" checked> Plata 925</label>
+          <label class="filter-check"><input type="checkbox"> Oro 14K</label>
+          <label class="filter-check"><input type="checkbox"> Acero Quirúrgico</label>
+          <label class="filter-check"><input type="checkbox"> Plata con baño de oro</label>
+        </div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-title">Precio (S/)</div>
+        <input type="range" class="price-range" min="50" max="1000" value="500">
+        <div class="price-labels"><span>S/ 50</span><span>S/ 500</span></div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-title">Colección</div>
+        <div class="filter-options">
+          <label class="filter-check"><input type="checkbox"> Aurora</label>
+          <label class="filter-check"><input type="checkbox"> Celeste</label>
+          <label class="filter-check"><input type="checkbox"> Lumina</label>
+          <label class="filter-check"><input type="checkbox"> Signature</label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Products -->
+    <div>
+      <div class="catalog-toolbar">
+        <span class="results-count">Mostrando 12 de 122 piezas</span>
+        <select class="sort-select">
+          <option>Más Populares</option>
+          <option>Precio: menor a mayor</option>
+          <option>Precio: mayor a menor</option>
+          <option>Más Nuevos</option>
+        </select>
+      </div>
+      <div class="catalog-grid">
+        <!-- Products repeat -->
+        <div class="product-card fade-up">
+          <div class="product-img">
+            <span class="product-badge">Favorito</span>
+            <button class="product-wishlist">♡</button>
+            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=500&q=85" alt="">
+            <div class="product-overlay"><button class="btn-add" onclick="addToCart()">+ Carrito</button><button class="btn-quick" onclick="showPage('product')">Ver</button></div>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★★</div>
+            <div class="product-name"><a href="#" onclick="showPage('product')">Anillo Aurora</a></div>
+            <div class="product-material">Oro 18K · Circonita</div>
+            <div class="product-price"><span class="price-current">S/ 380</span><span class="price-old">S/ 450</span></div>
+          </div>
+        </div>
+        <div class="product-card fade-up">
+          <div class="product-img">
+            <button class="product-wishlist">♡</button>
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500&q=85" alt="">
+            <div class="product-overlay"><button class="btn-add" onclick="addToCart()">+ Carrito</button><button class="btn-quick" onclick="showPage('product')">Ver</button></div>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★★</div>
+            <div class="product-name"><a href="#" onclick="showPage('product')">Collar Celeste</a></div>
+            <div class="product-material">Plata 925</div>
+            <div class="product-price"><span class="price-current">S/ 195</span></div>
+          </div>
+        </div>
+        <div class="product-card fade-up">
+          <div class="product-img">
+            <span class="product-badge">Nuevo</span>
+            <button class="product-wishlist">♡</button>
+            <img src="https://images.unsplash.com/photo-1573408301185-9519f94816b5?w=500&q=85" alt="">
+            <div class="product-overlay"><button class="btn-add" onclick="addToCart()">+ Carrito</button><button class="btn-quick" onclick="showPage('product')">Ver</button></div>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★☆</div>
+            <div class="product-name"><a href="#" onclick="showPage('product')">Pulsera Lumina</a></div>
+            <div class="product-material">Oro 14K</div>
+            <div class="product-price"><span class="price-current">S/ 260</span></div>
+          </div>
+        </div>
+        <div class="product-card fade-up">
+          <div class="product-img">
+            <button class="product-wishlist">♡</button>
+            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=500&q=85" alt="">
+            <div class="product-overlay"><button class="btn-add" onclick="addToCart()">+ Carrito</button><button class="btn-quick" onclick="showPage('product')">Ver</button></div>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★★</div>
+            <div class="product-name"><a href="#" onclick="showPage('product')">Aretes Soleil</a></div>
+            <div class="product-material">Acero Dorado</div>
+            <div class="product-price"><span class="price-current">S/ 120</span><span class="price-old">S/ 145</span></div>
+          </div>
+        </div>
+        <div class="product-card fade-up">
+          <div class="product-img">
+            <button class="product-wishlist">♡</button>
+            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500&q=85" alt="">
+            <div class="product-overlay"><button class="btn-add" onclick="addToCart()">+ Carrito</button><button class="btn-quick" onclick="showPage('product')">Ver</button></div>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★★</div>
+            <div class="product-name"><a href="#" onclick="showPage('product')">Anillo Stella</a></div>
+            <div class="product-material">Plata 925 bañada</div>
+            <div class="product-price"><span class="price-current">S/ 220</span></div>
+          </div>
+        </div>
+        <div class="product-card fade-up">
+          <div class="product-img">
+            <button class="product-wishlist">♡</button>
+            <img src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?w=500&q=85" alt="">
+            <div class="product-overlay"><button class="btn-add" onclick="addToCart()">+ Carrito</button><button class="btn-quick" onclick="showPage('product')">Ver</button></div>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★★</div>
+            <div class="product-name"><a href="#" onclick="showPage('product')">Collar Luna</a></div>
+            <div class="product-material">Plata 925</div>
+            <div class="product-price"><span class="price-current">S/ 175</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: PRODUCT -->
+<!-- ============================================================ -->
+<div id="page-product" class="page">
+<section class="product-page">
+  <div class="product-breadcrumb">
+    <a href="#" onclick="showPage('home')">Inicio</a> / 
+    <a href="#" onclick="showPage('catalog')">Catálogo</a> / 
+    Anillos / Anillo Aurora
+  </div>
+  <div class="product-layout">
+    <!-- Gallery -->
+    <div class="product-gallery">
+      <div class="gallery-thumbs">
+        <div class="thumb active">
+          <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=200&q=80" alt="">
+        </div>
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=200&q=80" alt="">
+        </div>
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1616661245856-c97e7af03fbb?w=200&q=80" alt="">
+        </div>
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1573408301185-9519f94816b5?w=200&q=80" alt="">
+        </div>
+      </div>
+      <div class="gallery-main">
+        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&q=90" alt="Anillo Aurora" id="mainPhoto">
+        <div class="zoom-hint">🔍 Pasa el cursor para ampliar</div>
+      </div>
+    </div>
+
+    <!-- Detail -->
+    <div class="product-detail">
+      <h1 class="product-detail-name">Anillo Aurora</h1>
+      <div class="product-detail-price">S/ 380 <span style="font-size:1rem;font-family:'Jost';color:var(--text3);text-decoration:line-through">S/ 450</span></div>
+      <div class="product-detail-stars">
+        <span class="stars">★★★★★</span>
+        <span>(47 reseñas)</span>
+      </div>
+
+      <div class="product-description">
+        <p>El Anillo Aurora captura la magia del amanecer: esa hora de luz suave y promesas nuevas. Fabricado en oro 18K con una piedra circonita de talla brillante central, rodeada de pavé de diamantes que multiplican la luz con cada movimiento.</p>
+        <p>Una pieza que acompaña tanto una tarde casual como un momento especial. Diseñado para durar toda la vida.</p>
+      </div>
+
+      <div class="product-specs">
+        <div class="spec">
+          <div class="spec-label">Material</div>
+          <div class="spec-value">Oro 18K (750/1000)</div>
+        </div>
+        <div class="spec">
+          <div class="spec-label">Piedra</div>
+          <div class="spec-value">Circonita cúbica AAA</div>
+        </div>
+        <div class="spec">
+          <div class="spec-label">Acabado</div>
+          <div class="spec-value">Pulido brillante</div>
+        </div>
+        <div class="spec">
+          <div class="spec-label">Ancho de banda</div>
+          <div class="spec-value">2.5 mm</div>
+        </div>
+      </div>
+
+      <div class="size-selector">
+        <div class="size-label">
+          Talla del Anillo
+          <a href="#">Guía de tallas →</a>
+        </div>
+        <div class="sizes">
+          <button class="size-btn">5</button>
+          <button class="size-btn active">6</button>
+          <button class="size-btn">7</button>
+          <button class="size-btn">8</button>
+          <button class="size-btn">9</button>
+        </div>
+      </div>
+
+      <div class="product-actions">
+        <button class="btn-cart" onclick="addToCart();toggleCart()">
+          🛍 Agregar al Carrito
+        </button>
+        <button class="btn-wish-large">♡</button>
+      </div>
+
+      <div class="product-policies">
+        <div class="policy">
+          <div class="policy-icon">🔄</div>
+          <div class="policy-text">Cambios gratis en 30 días</div>
+        </div>
+        <div class="policy">
+          <div class="policy-icon">🚚</div>
+          <div class="policy-text">Envío en 24–48 horas hábiles</div>
+        </div>
+        <div class="policy">
+          <div class="policy-icon">✅</div>
+          <div class="policy-text">Certificado de autenticidad</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: CHECKOUT -->
+<!-- ============================================================ -->
+<div id="page-checkout" class="page">
+<section style="padding-top:7rem;padding-bottom:5rem">
+  <div style="padding:0 8%;max-width:1100px;margin:0 auto">
+    <div class="section-label">Finalizar Compra</div>
+    <h1 class="section-title">Tu <em>Pedido</em></h1>
+
+    <div class="checkout-grid" style="margin-top:2.5rem">
+      <div>
+        <div class="checkout-form-section" style="margin-bottom:1.5rem">
+          <div class="checkout-section-title">1. Datos de Envío</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Nombre</label>
+              <input class="form-input" type="text" placeholder="Valeria">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Apellido</label>
+              <input class="form-input" type="text" placeholder="Quispe">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" type="email" placeholder="hola@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Teléfono</label>
+            <input class="form-input" type="tel" placeholder="+51 999 999 999">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Dirección</label>
+            <input class="form-input" type="text" placeholder="Av. La Marina 123, Dpto 4B">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Ciudad</label>
+              <input class="form-input" type="text" placeholder="Lima">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Distrito</label>
+              <input class="form-input" type="text" placeholder="Miraflores">
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-form-section">
+          <div class="checkout-section-title">2. Método de Pago</div>
+          <div class="payment-methods">
+            <div class="pay-method active">💳 Tarjeta</div>
+            <div class="pay-method">📱 Yape</div>
+            <div class="pay-method">💚 Plin</div>
+            <div class="pay-method">🏦 Transferencia</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Número de Tarjeta</label>
+            <input class="form-input" type="text" placeholder="0000 0000 0000 0000">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Vencimiento</label>
+              <input class="form-input" type="text" placeholder="MM/AA">
+            </div>
+            <div class="form-group">
+              <label class="form-label">CVV</label>
+              <input class="form-input" type="text" placeholder="123">
+            </div>
+          </div>
+          <button class="btn-cart" style="width:100%;margin-top:.5rem" onclick="alert('¡Pedido realizado con éxito! Recibirás confirmación en tu correo. 💛')">
+            🔒 Confirmar Pedido · S/ 620
+          </button>
+          <div style="font-size:.72rem;color:var(--text3);text-align:center;margin-top:.8rem">
+            🔐 Pago seguro con encriptación SSL de 256 bits
+          </div>
+        </div>
+      </div>
+
+      <div class="checkout-summary">
+        <div class="summary-card">
+          <div class="checkout-section-title">Resumen</div>
+          <div class="summary-item">
+            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=150&q=80" class="summary-item-img" alt="">
+            <div class="summary-item-info">
+              <div class="summary-item-name">Anillo Aurora · Talla 6</div>
+              <div class="summary-item-variant">Oro 18K</div>
+              <div class="summary-item-price">S/ 380</div>
+            </div>
+          </div>
+          <div class="summary-item">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=150&q=80" class="summary-item-img" alt="">
+            <div class="summary-item-info">
+              <div class="summary-item-name">Collar Celeste · 45cm</div>
+              <div class="summary-item-variant">Plata 925</div>
+              <div class="summary-item-price">S/ 195</div>
+            </div>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-row"><span>Subtotal</span><span>S/ 575</span></div>
+          <div class="summary-row"><span>Envío</span><span>S/ 15</span></div>
+          <div class="summary-row"><span>Descuento (10%)</span><span style="color:var(--gold)">− S/ 57</span></div>
+          <div class="summary-divider"></div>
+          <div class="summary-total"><span>Total</span><span style="color:var(--gold)">S/ 533</span></div>
+          <div style="font-size:.75rem;color:var(--text3);margin-top:1rem;line-height:1.6">
+            📦 Entrega estimada: 2–4 días hábiles<br>
+            🔄 Cambios gratis por 30 días
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: ABOUT -->
+<!-- ============================================================ -->
+<div id="page-about" class="page">
+<div class="text-page" style="padding-top:7rem">
+  <div class="section-label">Sobre Nosotros</div>
+  <h1 class="section-title" style="color:var(--text);font-size:2.8rem">La historia de <em>Sumaq Vida</em></h1>
+  <img src="https://images.unsplash.com/photo-1618160702438-9b02ab6515c9?w=900&q=85" alt="Taller" style="width:100%;height:300px;object-fit:cover;margin:2rem 0;filter:sepia(10%)">
+  <p>Sumaq Vida —que en quechua significa "Vida Hermosa"— nació en Lima en 2019 de las manos de Valeria Quispe, diseñadora de joyería apasionada por la identidad femenina y la herencia andina.</p>
+  <p>Lo que comenzó como pequeñas piezas hechas a mano para amigas se convirtió en una marca que hoy llega a miles de mujeres en todo el Perú. Cada joya cuenta una historia: la tuya.</p>
+  <h2>Nuestra Filosofía</h2>
+  <p>Creemos que la joyería no es solo adorno —es memoria, identidad y poder. Por eso diseñamos piezas atemporales que acompañan los momentos que importan.</p>
+  <h2>Materiales & Certificación</h2>
+  <p>Trabajamos exclusivamente con plata 925, oro 14K y 18K certificados, y acero quirúrgico de grado médico. Todos nuestros materiales están libres de níquel y son aptos para pieles sensibles.</p>
+  <h2>Artesanía local</h2>
+  <p>Colaboramos con artesanos de Lima, Cusco y Junín. Cada pieza pasa por un proceso de control de calidad de 12 pasos antes de llegar a tus manos.</p>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: FAQ -->
+<!-- ============================================================ -->
+<div id="page-faq" class="page">
+<section style="padding-top:7rem;padding-bottom:5rem;max-width:800px;margin:0 auto;padding-left:8%;padding-right:8%">
+  <div class="section-label">FAQ</div>
+  <h1 class="section-title">Preguntas <em>Frecuentes</em></h1>
+  <div class="faq-list" style="margin-top:3rem">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        ¿Cuánto demora el envío?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Los envíos dentro de Lima Metropolitana demoran 24–48 horas hábiles. A provincia: 3–5 días hábiles mediante Shalom, Olva Courier o Motorizado según tu zona.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        ¿Cómo sé qué talla de anillo usar?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Tenemos una guía de tallas detallada en cada página de producto. Puedes medirte con un hilo o visitar nuestra tienda física. También puedes escribirnos por WhatsApp y te ayudamos.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        ¿Las joyas son de oro real?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Sí. Las piezas de oro son oro macizo 14K (585) u 18K (750), certificadas. Las de plata son plata 925 (Sterling Silver). Todos los productos incluyen certificado de autenticidad.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        ¿Puedo cambiar o devolver mi compra?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Tienes 30 días calendario desde la recepción para solicitar cambio o devolución. El producto debe estar en su estado original con empaque. Los cambios son gratuitos; la devolución cubre el valor del producto.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        ¿Hacen grabados personalizados?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">¡Sí! Ofrecemos grabado de texto en la mayoría de anillos, brazaletes y algunos collares. El costo adicional es S/ 25 y el tiempo de producción se extiende en 2 días hábiles.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        ¿Tienen tienda física?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Contamos con un showroom en Miraflores, Lima. Atendemos con cita previa de lunes a sábado de 10am a 7pm. Escríbenos por WhatsApp para coordinar tu visita.</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: CONTACT / POLÍTICAS -->
+<!-- ============================================================ -->
+<div id="page-contact" class="page">
+<section style="padding-top:7rem">
+  <div style="padding:0 8%;max-width:900px;margin:0 auto">
+    <div class="section-label">Contáctanos</div>
+    <h1 class="section-title">Estamos <em>aquí</em> para ti</h1>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem">
+      <div>
+        <div class="checkout-form-section">
+          <div class="checkout-section-title">Envíanos un mensaje</div>
+          <div class="form-group"><label class="form-label">Nombre</label><input class="form-input" placeholder="Tu nombre"></div>
+          <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="tu@email.com"></div>
+          <div class="form-group"><label class="form-label">Mensaje</label><textarea class="form-input" rows="5" placeholder="¿En qué podemos ayudarte?"></textarea></div>
+          <button class="btn-primary" style="border:none;width:100%;justify-content:center">Enviar Mensaje</button>
+        </div>
+      </div>
+      <div style="padding-top:1rem">
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;margin-bottom:2rem;color:var(--gold)">Otros canales</h2>
+        <div style="display:flex;flex-direction:column;gap:1.5rem">
+          <div>
+            <div style="font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text3);margin-bottom:.3rem">WhatsApp</div>
+            <a href="https://wa.me/51999999999" style="color:var(--gold);font-size:1.1rem;text-decoration:none">+51 999 999 999</a>
+          </div>
+          <div>
+            <div style="font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text3);margin-bottom:.3rem">Email</div>
+            <a href="mailto:hola@sumaqvida.pe" style="color:var(--text2);text-decoration:none">hola@sumaqvida.pe</a>
+          </div>
+          <div>
+            <div style="font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text3);margin-bottom:.3rem">Instagram</div>
+            <a href="#" style="color:var(--text2);text-decoration:none">@sumaqvida</a>
+          </div>
+          <div>
+            <div style="font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text3);margin-bottom:.3rem">Showroom Lima</div>
+            <div style="color:var(--text2);font-size:.9rem">Miraflores — con cita previa<br>Lun–Sáb: 10am – 7pm</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Políticas -->
+    <div style="margin-top:5rem;padding-top:3rem;border-top:1px solid var(--border)">
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:2rem;margin-bottom:2rem">Política de Cambios y Devoluciones</h2>
+      <p style="color:var(--text2);font-size:.9rem;line-height:1.9">Aceptamos cambios y devoluciones dentro de los <strong style="color:var(--text)">30 días calendario</strong> desde la fecha de recepción. El producto debe estar en perfecto estado, sin uso, con su empaque original. Los gastos de envío de devolución son cubiertos por Sumaq Vida en casos de productos defectuosos. Para iniciar el proceso, escríbenos a hola@sumaqvida.pe con tu número de pedido.</p>
+
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:2rem;margin:2rem 0 1rem">Política de Privacidad</h2>
+      <p style="color:var(--text2);font-size:.9rem;line-height:1.9">Tus datos personales son usados exclusivamente para procesar tu pedido y comunicarnos contigo. No compartimos tu información con terceros. Puedes solicitar la eliminación de tus datos en cualquier momento escribiéndonos.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" onclick="showPage('home')">Sumaq <span>Vida</span></a>
+      <p class="footer-tagline">Joyas que celebran tu historia y acompañan tus momentos más especiales.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">📸</a>
+        <a href="#" class="social-link">📘</a>
+        <a href="#" class="social-link">🎵</a>
+        <a href="https://wa.me/51999999999" class="social-link">💬</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Colecciones</div>
+      <ul class="footer-links">
+        <li><a href="#" onclick="showPage('catalog')">Anillos</a></li>
+        <li><a href="#" onclick="showPage('catalog')">Collares</a></li>
+        <li><a href="#" onclick="showPage('catalog')">Pulseras</a></li>
+        <li><a href="#" onclick="showPage('catalog')">Aretes</a></li>
+        <li><a href="#" onclick="showPage('catalog')">Personalizados</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Información</div>
+      <ul class="footer-links">
+        <li><a href="#" onclick="showPage('about')">Sobre Nosotros</a></li>
+        <li><a href="#" onclick="showPage('contact')">Política de Cambios</a></li>
+        <li><a href="#" onclick="showPage('contact')">Política de Privacidad</a></li>
+        <li><a href="#" onclick="showPage('faq')">Preguntas Frecuentes</a></li>
+        <li><a href="#" onclick="showPage('contact')">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Ayuda</div>
+      <ul class="footer-links">
+        <li><a href="#">Guía de Tallas</a></li>
+        <li><a href="#">Cuidado de Joyas</a></li>
+        <li><a href="#">Rastrear Pedido</a></li>
+        <li><a href="https://wa.me/51999999999">WhatsApp</a></li>
+      </ul>
+      <div style="margin-top:1.5rem">
+        <div style="font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem">Newsletter</div>
+        <div style="display:flex;gap:.5rem">
+          <input placeholder="tu@email.com" style="flex:1;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:.5rem .7rem;font-family:'Jost',sans-serif;font-size:.8rem;outline:none">
+          <button class="btn-primary" style="padding:.5rem .9rem;font-size:.68rem;white-space:nowrap">→</button>
+        </div>
+        <div style="font-size:.68rem;color:var(--text3);margin-top:.4rem">10% de descuento en tu primera compra</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Sumaq Vida. Todos los derechos reservados.</span>
+    <span class="footer-copy">Hecho con 💛 en Lima, Perú</span>
+  </div>
+</footer>
+
+<script>
+// ===== PAGE NAVIGATION =====
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + page);
+  if (target) {
+    target.classList.add('active');
+    target.style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  // Fix display for non-active
+  setTimeout(() => {
+    document.querySelectorAll('.page:not(.active)').forEach(p => p.style.display = 'none');
+  }, 10);
+}
+
+// ===== THEME =====
+function toggleTheme() {
+  const html = document.documentElement;
+  html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+}
+
+// ===== CART =====
+function toggleCart() {
+  document.getElementById('cartOverlay').classList.toggle('open');
+  document.getElementById('cartDrawer').classList.toggle('open');
+}
+
+let cartQty = 2;
+function addToCart() {
+  cartQty++;
+  document.getElementById('cart-count').textContent = cartQty;
+  // Flash
+  const cc = document.getElementById('cart-count');
+  cc.style.transform = 'scale(1.5)';
+  setTimeout(() => cc.style.transform = 'scale(1)', 300);
+}
+
+// ===== MOBILE NAV =====
+function toggleMobileNav() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+
+// ===== FAQ =====
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  item.classList.toggle('open');
+}
+
+// ===== SCROLL EFFECTS =====
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+
+  // Fade-up on scroll
+  document.querySelectorAll('.fade-up:not(.visible)').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 80) {
+      el.classList.add('visible');
+    }
+  });
+});
+
+// Initial fade-up check
+setTimeout(() => {
+  document.querySelectorAll('.fade-up').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 80) {
+      el.classList.add('visible');
+    }
+  });
+}, 100);
+
+// ===== CURSOR =====
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+document.addEventListener('mousemove', (e) => {
+  if (!cursor) return;
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  }, 80);
+});
+document.querySelectorAll('a,button,.cat-card,.product-card,.faq-q').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+});
+
+// ===== GALLERY THUMBS =====
+document.querySelectorAll('.thumb').forEach((thumb, i) => {
+  thumb.addEventListener('click', () => {
+    document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+    thumb.classList.add('active');
+    const mainImg = document.getElementById('mainPhoto');
+    if (mainImg) {
+      mainImg.style.opacity = '0';
+      mainImg.style.transform = 'scale(1.02)';
+      setTimeout(() => {
+        mainImg.src = thumb.querySelector('img').src.replace('w=200', 'w=800');
+        mainImg.style.opacity = '1';
+        mainImg.style.transform = 'scale(1)';
+      }, 200);
+    }
+  });
+});
+
+// Gallery main photo transition
+const mainPhoto = document.getElementById('mainPhoto');
+if (mainPhoto) {
+  mainPhoto.style.transition = 'opacity .2s, transform .2s';
+}
+
+// ===== PAYMENT METHODS =====
+document.querySelectorAll('.pay-method').forEach(m => {
+  m.addEventListener('click', () => {
+    document.querySelectorAll('.pay-method').forEach(x => x.classList.remove('active'));
+    m.classList.add('active');
+  });
+});
+
+// ===== SIZE BUTTONS =====
+document.querySelectorAll('.size-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.closest('.sizes').querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// ===== WISHLIST TOGGLE =====
+document.querySelectorAll('.product-wishlist,.btn-wish-large').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isWished = btn.textContent.includes('♥');
+    btn.textContent = isWished ? btn.textContent.replace('♥','♡') : btn.textContent.replace('♡','♥');
+    btn.style.color = isWished ? '' : 'var(--gold)';
+  });
+});
+
+// Initial page display fix
+document.querySelectorAll('.page').forEach(p => {
+  p.style.display = p.classList.contains('active') ? 'block' : 'none';
+});
+</script>
+</body>
+</html>
